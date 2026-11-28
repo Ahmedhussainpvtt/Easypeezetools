@@ -1,11 +1,11 @@
 {
-    "versionCode":  61,
-    "versionName":  "1.0.60",
-    "notes":  "Stars, notes, saved replies, speed dials, callback requests and scheduled texts are saved to your account and come back when you sign in on a new phone. Deleting your account removes that saved copy too.",
-    "sha256":  "b31cb15efed57a6ade017564d47564d2bdb5ed11417a28f25c069318db13faa3",
-    "size":  38915421,
+    "versionCode":  62,
+    "versionName":  "1.0.61",
+    "notes":  "Tapping a contact now opens full details with Star and Edit. Added labels under all 7 in-call buttons. Recorded calls now show a Recording play button alongside Voicemail when present. Added a 4x6 in printable QR download in Profile and cleaned up the logo and footer.",
+    "sha256":  "de40672236d1bea32a20304426b37d3835a178a245929744077aea5cd16ae003",
+    "size":  38914645,
     "apk":  "EPBusinessVoice.apk",
     "minVersionCode":  0,
     "force":  false,
-    "published":  "2026-11-28T21:51:57Z"
+    "published":  "2026-11-28T22:14:23Z"
 }
