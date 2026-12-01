@@ -368,7 +368,18 @@ function upsertJsonLd(html, json) {
 
 function applyPageSeo(html, cfg, pagePath, page) {
   const origin = cfg.site.origin.replace(/\/$/, '');
-  const canonical = origin + (pagePath === '/' ? '/' : pagePath);
+  // Soft-redirect / moved pages must canonical to the destination, not themselves.
+  let canonical;
+  if (page.canonical && /^https?:\/\//i.test(page.canonical)) {
+    canonical = page.canonical;
+  } else if (page.canonicalPath) {
+    const cp = page.canonicalPath === '/' ? '/' : page.canonicalPath.replace(/\/?$/, '/');
+    canonical = origin + cp;
+  } else if (pagePath === '/404.html') {
+    canonical = origin + '/';
+  } else {
+    canonical = origin + (pagePath === '/' ? '/' : pagePath);
+  }
   const existingTitle = getTitle(html);
   const existingDesc = getMetaContent(html, 'description');
 
@@ -691,11 +702,81 @@ function applyPerf(html, siteDir, cfg, pagePath) {
   return html;
 }
 
+/**
+ * GitHub Pages 301s /dir → /dir/ then 404s if the folder has no index.html.
+ * That shows up in Search Console as "Redirect error" / "Page with redirect".
+ * Auto-write a noindex stub so the slash URL is a soft landing, not a 404.
+ */
+function ensureDirIndexes(siteDir, cfg, opts) {
+  const origin = (cfg.site && cfg.site.origin ? cfg.site.origin : '').replace(/\/$/, '');
+  const map = Object.assign(
+    {
+      '/lost/': '/',
+      '/images/': '/',
+      '/fonts/': '/',
+      '/assets/': '/',
+      '/models/': '/',
+    },
+    cfg.directoryIndexRedirects || {}
+  );
+  const skipNames = new Set(['.git', '.github', 'node_modules']);
+  let written = 0;
+
+  function redirectFor(urlDir) {
+    const keys = Object.keys(map).sort((a, b) => b.length - a.length);
+    for (const key of keys) {
+      if (urlDir === key || urlDir.startsWith(key)) return map[key];
+    }
+    return '/';
+  }
+
+  function walk(current) {
+    let entries;
+    try {
+      entries = fs.readdirSync(current, { withFileTypes: true });
+    } catch {
+      return;
+    }
+    const hasIndex = entries.some((e) => e.isFile() && e.name.toLowerCase() === 'index.html');
+    const kids = entries.filter((e) => !skipNames.has(e.name) && !e.name.startsWith('.'));
+    if (!hasIndex && kids.length > 0 && current !== siteDir) {
+      const rel = path.relative(siteDir, current).split(path.sep).join('/');
+      const urlDir = '/' + rel.replace(/\\/g, '/').replace(/\/?$/, '/');
+      const targetPath = redirectFor(urlDir);
+      const targetAbs = origin + (targetPath === '/' ? '/' : targetPath.replace(/\/?$/, '/'));
+      const stub =
+        '<!DOCTYPE html>\n' +
+        '<html lang="en-IN"><head>\n' +
+        '<meta charset="utf-8" />\n' +
+        '<meta name="robots" content="noindex" />\n' +
+        `<link rel="canonical" href="${targetAbs}" />\n` +
+        `<meta http-equiv="refresh" content="0; url=${targetAbs}" />\n` +
+        '<title>Moved</title>\n' +
+        '</head><body>\n' +
+        `<p>This folder is not a page. <a href="${targetAbs}">Continue</a>.</p>\n` +
+        '</body></html>\n';
+      const out = path.join(current, 'index.html');
+      if (!opts.dryRun) fs.writeFileSync(out, stub, 'utf8');
+      written += 1;
+      console.log(`  dir-index stub: ${urlDir} → ${targetPath}`);
+    }
+    for (const ent of kids) {
+      if (ent.isDirectory()) walk(path.join(current, ent.name));
+    }
+  }
+
+  walk(siteDir);
+  if (written) console.log(`  directory index stubs: ${written}`);
+  return written;
+}
+
 function buildSite(key, opts) {
   const meta = SITES[key];
   if (!meta) throw new Error(`Unknown site ${key}`);
   const cfg = loadConfig(meta.dir, meta.configName);
   console.log(`\n=== SEO build: ${meta.label} (${cfg.site.origin}) ===`);
+
+  ensureDirIndexes(meta.dir, cfg, opts);
 
   const files = walkHtmlFiles(meta.dir, cfg.skipPaths || []);
   const sitemapEntries = [];
@@ -753,6 +834,8 @@ function buildLocal(siteDir, opts) {
   const cfg = loadConfig(siteDir, 'seo.config.js');
   const label = cfg.site && cfg.site.name ? cfg.site.name : path.basename(siteDir);
   console.log(`\n=== SEO build: ${label} (${cfg.site.origin}) [local] ===`);
+
+  ensureDirIndexes(siteDir, cfg, opts);
 
   const files = walkHtmlFiles(siteDir, cfg.skipPaths || []);
   const sitemapEntries = [];
