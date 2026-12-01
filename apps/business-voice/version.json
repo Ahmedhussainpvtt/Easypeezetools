@@ -1,11 +1,11 @@
 {
-    "versionCode":  63,
-    "versionName":  "1.0.62",
-    "notes":  "Starred contacts now show a star icon right on the contact without pinning or moving them to the top of your list.",
-    "sha256":  "b9ad0a9cd24a8f4081735ec4cc9c73da9ad3cc20bbdbdc6ac040d892c372bd6c",
-    "size":  38914645,
+    "versionCode":  60,
+    "versionName":  "1.0.59",
+    "notes":  "Contact Edit is a clear pencil on the contact screen (and tap the name). Star VIP, Profile QR, saved SMS replies, in-call Record.",
+    "sha256":  "89cf8799db3784209f40d3eb700f6b7a79af207cd562ec4cf027578c9080e652",
+    "size":  39046709,
     "apk":  "EPBusinessVoice.apk",
     "minVersionCode":  0,
     "force":  false,
-    "published":  "2026-11-28T22:21:17Z"
+    "published":  "2026-11-18T21:08:31Z"
 }
