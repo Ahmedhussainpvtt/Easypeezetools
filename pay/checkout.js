@@ -116,7 +116,7 @@
         '₹9 today (non-refundable trial fee). Full access for 7 days. Then ₹149 per year. Cancel the mandate anytime before day 7 to avoid the yearly charge - trial access ends immediately.';
     } else if (productParam === 'kharchlog') {
       subEl.textContent =
-        '₹149 per year. Use the same Google email you sign in with in the Android app. Cancel anytime before renewal.';
+        '₹149 per year - less than one lunch out for a full year of expense tracking. Prefer to try first? Start the ₹9 trial. Use the same Google email you sign in with in the Android app. Cancel anytime before renewal.';
     } else {
       subEl.textContent = 'Use the same Google email you sign in with in the Windows app.';
     }
