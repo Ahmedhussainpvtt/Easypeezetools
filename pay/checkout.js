@@ -8,20 +8,40 @@
 
   if (productParam === 'kharchlog') {
     cfg.plans = {
-      lifetime: {
-        planType: 'lifetime',
+      yearly: {
+        planType: 'yearly',
         amountInr: 149,
         amountUsd: 2,
-        label: 'Kharch Log Lifetime',
-        once: 'one-time'
+        label: 'Kharch Log Yearly',
+        once: 'per year'
+      },
+      trial: {
+        planType: 'trial',
+        amountInr: 9,
+        amountUsd: 0,
+        label: 'Kharch Log 7-day trial',
+        once: 'trial fee (non-refundable)'
+      },
+      // Legacy URL ?plan=lifetime maps to yearly for new checkout.
+      lifetime: {
+        planType: 'yearly',
+        amountInr: 149,
+        amountUsd: 2,
+        label: 'Kharch Log Yearly',
+        once: 'per year'
       }
     };
   }
 
-  var planKey = (params.get('plan') || (productParam === 'kharchlog' ? 'lifetime' : 'yearly')).toLowerCase();
-  if (productParam === 'kharchlog') planKey = 'lifetime';
-  else if (planKey !== 'lifetime') planKey = 'yearly';
+  var planKey = (params.get('plan') || (productParam === 'kharchlog' ? 'yearly' : 'yearly')).toLowerCase();
+  if (productParam === 'kharchlog') {
+    if (planKey === 'trial') planKey = 'trial';
+    else planKey = 'yearly';
+  } else if (planKey !== 'lifetime') {
+    planKey = 'yearly';
+  }
   var plan = (cfg.plans && cfg.plans[planKey]) || cfg.plans.yearly || cfg.plans.lifetime;
+  var isKharchTrial = productParam === 'kharchlog' && planKey === 'trial';
   // USD is enabled for Pdf Buddy only; Kharch Log is INR only.
   var requestedCurrency = (params.get('currency') || 'INR').toUpperCase();
   var allowUsd = productParam === 'pdfbuddy' && cfg.usdEnabled !== false;
@@ -85,23 +105,37 @@
 
   syncPrice();
   if (titleEl && plan) {
-    titleEl.textContent =
-      plan.label || (productParam === 'kharchlog' ? 'Unlock Kharch Log' : 'Unlock Pdf Buddy');
+    titleEl.textContent = isKharchTrial
+      ? 'Start 7-day trial'
+      : plan.label || (productParam === 'kharchlog' ? 'Unlock Kharch Log' : 'Unlock Pdf Buddy');
   }
   var subEl = document.getElementById('pay-sub');
   if (subEl) {
-    subEl.textContent =
-      productParam === 'kharchlog'
-        ? 'Use the same Google email you sign in with in the Android app.'
-        : 'Use the same Google email you sign in with in the Windows app.';
+    if (isKharchTrial) {
+      subEl.textContent =
+        '₹9 today (non-refundable trial fee). Full access for 7 days. Then ₹149 per year. Cancel the mandate anytime before day 7 to avoid the yearly charge - trial access ends immediately.';
+    } else if (productParam === 'kharchlog') {
+      subEl.textContent =
+        '₹149 per year. Use the same Google email you sign in with in the Android app. Cancel anytime before renewal.';
+    } else {
+      subEl.textContent = 'Use the same Google email you sign in with in the Windows app.';
+    }
   }
   var tipEl = document.querySelector('.pay-email-check');
   if (tipEl && productParam === 'kharchlog') {
-    tipEl.textContent = 'Install Kharch Log from Google Play after payment - sign in with this Google email.';
+    tipEl.textContent = isKharchTrial
+      ? 'Paytm / bank mandate cancel also ends the trial immediately. The ₹9 trial fee is never refunded.'
+      : 'Install Kharch Log from Google Play after payment - sign in with this Google email.';
   }
   if (fineEl && productParam === 'kharchlog') {
-    fineEl.innerHTML =
-      '<a href="https://kharchlog.com/" rel="noopener">Kharch Log home</a> · <a href="../pricing/#kharch-log">Back to pricing</a>';
+    fineEl.innerHTML = isKharchTrial
+      ? '<a href="?product=kharchlog&plan=yearly">Buy yearly - ₹149</a> · <a href="../pricing/#kharch-log">Back to pricing</a>'
+      : '<a href="?product=kharchlog&plan=trial">Start 7-day trial - ₹9</a> · <a href="../pricing/#kharch-log">Back to pricing</a>';
+  }
+  if (payBtn && isKharchTrial) {
+    payBtn.textContent = 'Start trial - ₹9';
+  } else if (payBtn && productParam === 'kharchlog') {
+    payBtn.textContent = 'Subscribe - ₹149/year';
   }
   if (params.get('email') && emailInput) emailInput.value = params.get('email');
 
@@ -331,17 +365,25 @@
       if (!buyer) return;
       if (
         !window.confirm(
-          'Pay ' +
-            priceLabel() +
-            ' for ' +
-            (plan.label || 'Pdf Buddy') +
-            ' with:\n\n' +
-            buyer.displayName +
-            '\n' +
-            buyer.email +
-            '\n' +
-            buyer.phone +
-            '\n\nContinue?'
+          isKharchTrial
+            ? 'Start 7-day trial for ₹9 (non-refundable).\nAfter 7 days we charge ₹149/year until you cancel.\nCancel the UPI mandate anytime before then to skip yearly billing - trial ends immediately.\n\n' +
+                buyer.displayName +
+                '\n' +
+                buyer.email +
+                '\n' +
+                buyer.phone +
+                '\n\nContinue?'
+            : 'Pay ' +
+                priceLabel() +
+                ' for ' +
+                (plan.label || 'Pdf Buddy') +
+                ' with:\n\n' +
+                buyer.displayName +
+                '\n' +
+                buyer.email +
+                '\n' +
+                buyer.phone +
+                '\n\nContinue?'
         )
       )
         return;

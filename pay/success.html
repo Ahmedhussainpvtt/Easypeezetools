@@ -3444,13 +3444,26 @@ transition: none;
         return d;
       }
 
+      var planQ = (q.get('plan') || '').toLowerCase();
+      var isTrial = product === 'kharchlog' && planQ === 'trial';
+
       if (product === 'kharchlog') {
-        document.title = 'Payment success - Kharch Log';
-        if (titleEl) titleEl.textContent = staging ? 'Payment completed' : 'License unlocked';
+        document.title = isTrial ? 'Trial started - Kharch Log' : 'Payment success - Kharch Log';
+        if (titleEl) {
+          titleEl.textContent = staging
+            ? 'Payment completed'
+            : isTrial
+              ? 'Trial started'
+              : 'License unlocked';
+        }
         if (msgEl) {
           msgEl.textContent = staging
             ? (q.get('msg') || 'Staging only - payment verified, license was NOT granted.')
-            : 'Kharch Log lifetime is unlocked. Install from Google Play and sign in with the same Google email.';
+            : isTrial
+              ? 'Your 7-day trial is on. Open Kharch Log and sign in with this Google email. ₹149/year starts after 7 days unless you cancel the mandate. The ₹9 trial fee is not refunded. Cancelling the mandate in Paytm or your bank ends the trial immediately.'
+              : planQ === 'yearly' || planQ === 'lifetime' || !planQ
+                ? 'Kharch Log yearly access is unlocked. Install from Google Play and sign in with the same Google email. Renews at ₹149/year until you cancel.'
+                : 'Kharch Log access is unlocked. Install from Google Play and sign in with the same Google email.';
         }
         if (primaryBtn) {
           primaryBtn.textContent = '';

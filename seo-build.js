@@ -706,7 +706,32 @@ function applyPerf(html, siteDir, cfg, pagePath) {
  * GitHub Pages 301s /dir → /dir/ then 404s if the folder has no index.html.
  * That shows up in Search Console as "Redirect error" / "Page with redirect".
  * Auto-write a noindex stub so the slash URL is a soft landing, not a 404.
+ * Then FAIL if any orphan folder still remains (fail closed).
  */
+function listOrphanDirs(siteDir) {
+  const skipNames = new Set(['.git', '.github', 'node_modules']);
+  const orphans = [];
+  function walk(current) {
+    let entries;
+    try {
+      entries = fs.readdirSync(current, { withFileTypes: true });
+    } catch {
+      return;
+    }
+    const hasIndex = entries.some((e) => e.isFile() && e.name.toLowerCase() === 'index.html');
+    const kids = entries.filter((e) => !skipNames.has(e.name) && !e.name.startsWith('.'));
+    if (!hasIndex && kids.length > 0 && current !== siteDir) {
+      const rel = path.relative(siteDir, current).split(path.sep).join('/');
+      orphans.push('/' + rel.replace(/\\/g, '/').replace(/\/?$/, '/'));
+    }
+    for (const ent of kids) {
+      if (ent.isDirectory()) walk(path.join(current, ent.name));
+    }
+  }
+  walk(siteDir);
+  return orphans;
+}
+
 function ensureDirIndexes(siteDir, cfg, opts) {
   const origin = (cfg.site && cfg.site.origin ? cfg.site.origin : '').replace(/\/$/, '');
   const map = Object.assign(
@@ -767,6 +792,29 @@ function ensureDirIndexes(siteDir, cfg, opts) {
 
   walk(siteDir);
   if (written) console.log(`  directory index stubs: ${written}`);
+
+  const left = listOrphanDirs(siteDir);
+  if (left.length) {
+    throw new Error(
+      `Orphan public folders without index.html (GSC Redirect error risk): ${left.join(', ')}. ` +
+        'Add index.html or a directoryIndexRedirects entry. See .cursor/rules/static-site-gsc-hygiene.mdc'
+    );
+  }
+
+  // 404.html must never self-canonical / be indexable.
+  const notFound = path.join(siteDir, '404.html');
+  if (fs.existsSync(notFound)) {
+    const html = fs.readFileSync(notFound, 'utf8');
+    const robots = (html.match(/name=["']robots["']\s+content=["']([^"']+)["']/i) || [])[1] || '';
+    const canonical = (html.match(/rel=["']canonical["']\s+href=["']([^"']+)["']/i) || [])[1] || '';
+    if (!/noindex/i.test(robots)) {
+      throw new Error('404.html must include meta robots noindex');
+    }
+    if (canonical && /\/404\.html\/?$/i.test(canonical)) {
+      throw new Error(`404.html must not self-canonical (got ${canonical}; expect site home)`);
+    }
+  }
+
   return written;
 }
 
