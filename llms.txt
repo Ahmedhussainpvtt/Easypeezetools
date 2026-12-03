@@ -2,7 +2,7 @@
 
 > Eazy Peeze Apps makes simple privacy-first apps: Pdf Buddy (100% local Windows PDF editor, 2 free actions/day, then INR 299/year or INR 999 lifetime) and Kharch Log (Android expense tracker on Google Sheets, INR 149 lifetime). Site: easypeeze.com - expenses product also at kharchlog.com.
 
-Last updated: 2026-12-02
+Last updated: 2026-12-03
 Canonical site: https://easypeeze.com/
 Sitemap: https://easypeeze.com/sitemap.xml
 Full corpus: https://easypeeze.com/llms-full.txt
@@ -123,6 +123,7 @@ Contact: support@easypeeze.com
 - [Print To Pdf Vs Real Pdf Editor Forms](https://easypeeze.com/blog/print-to-pdf-vs-real-pdf-editor-forms/): Blog: Print To Pdf Vs Real Pdf Editor Forms.
 - [Property Sale Papers Drop Blank Pages](https://easypeeze.com/blog/property-sale-papers-drop-blank-pages/): Blog: Property Sale Papers Drop Blank Pages.
 - [Redact Sensitive Info Pdf Before Sharing](https://easypeeze.com/blog/redact-sensitive-info-pdf-before-sharing/): Blog: Redact Sensitive Info Pdf Before Sharing.
+- [Rent Agreement Kyc Pdf Pack Hra Visa](https://easypeeze.com/blog/rent-agreement-kyc-pdf-pack-hra-visa/): Blog: Rent Agreement Kyc Pdf Pack Hra Visa.
 - [Rotate Pdf Pages Windows](https://easypeeze.com/blog/rotate-pdf-pages-windows/): Blog: Rotate Pdf Pages Windows.
 - [Salary Slip Year Pack Start December](https://easypeeze.com/blog/salary-slip-year-pack-start-december/): Blog: Salary Slip Year Pack Start December.
 - [Sale Return Label Invoice Merge Pdf](https://easypeeze.com/blog/sale-return-label-invoice-merge-pdf/): Blog: Sale Return Label Invoice Merge Pdf.
@@ -142,6 +143,7 @@ Contact: support@easypeeze.com
 - [Whatsapp Pdf Size Limit India](https://easypeeze.com/blog/whatsapp-pdf-size-limit-india/): Blog: Whatsapp Pdf Size Limit India.
 - [Year End Client Quotation Pdf Windows](https://easypeeze.com/blog/year-end-client-quotation-pdf-windows/): Blog: Year End Client Quotation Pdf Windows.
 - [Year End Document Index Pdf Windows](https://easypeeze.com/blog/year-end-document-index-pdf-windows/): Blog: Year End Document Index Pdf Windows.
+- [Year End Tax Document Pdf Folder India](https://easypeeze.com/blog/year-end-tax-document-pdf-folder-india/): Blog: Year End Tax Document Pdf Folder India.
 
 ## Glossary
 
@@ -191,6 +193,7 @@ Contact: support@easypeeze.com
 - [Faq/Sign Pdf Esign Vs Dsc India](https://easypeeze.com/faq/sign-pdf-esign-vs-dsc-india/): Sign Pdf Esign Vs Dsc India.
 - [Faq/Unlock Protect Redact Pdf](https://easypeeze.com/faq/unlock-protect-redact-pdf/): Unlock Protect Redact Pdf.
 - [Faq/Windows Install Smartscreen Updates](https://easypeeze.com/faq/windows-install-smartscreen-updates/): Windows Install Smartscreen Updates.
+- [Faq/Year End Tax Rent Pdf Packs](https://easypeeze.com/faq/year-end-tax-rent-pdf-packs/): Year End Tax Rent Pdf Packs.
 - [Free Pdf Editor](https://easypeeze.com/free-pdf-editor/): Free Pdf Editor.
 - [Privacy](https://easypeeze.com/privacy/): Privacy policy - Pdf Buddy runs locally; Kharch Log uses your Google Sheet.
 - [Privacy/Book Karo](https://easypeeze.com/privacy/book-karo/): Book Karo.
