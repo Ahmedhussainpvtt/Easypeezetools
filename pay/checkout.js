@@ -329,7 +329,12 @@
           q.set('phone', buyer.phone || '');
           if (response.razorpay_payment_id) q.set('payment_id', response.razorpay_payment_id);
           if (response.razorpay_order_id) q.set('order_id', response.razorpay_order_id);
-          if (response.razorpay_subscription_id) q.set('subscription_id', response.razorpay_subscription_id);
+          // Addon trial fee payments sometimes omit razorpay_subscription_id; keep create-order id.
+          var subId =
+            response.razorpay_subscription_id ||
+            (orderData && orderData.subscriptionId) ||
+            '';
+          if (subId) q.set('subscription_id', subId);
           if (response.razorpay_signature) q.set('signature', response.razorpay_signature);
           window.location.href = 'success.html?' + q.toString();
           resolve({ ok: true });
