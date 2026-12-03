@@ -119,10 +119,10 @@
   if (subEl) {
     if (isKharchTrial) {
       subEl.textContent =
-        '₹9 today (non-refundable trial fee). Full access for 7 days. Then ₹149 per year. Cancel the mandate anytime before day 7 to avoid the yearly charge - trial access ends immediately.';
+        'You pay ₹9 now for 7 days of full access. After 7 days you are charged ₹149/year. Use the same Google email you sign in with in the Android app.';
     } else if (productParam === 'kharchlog') {
       subEl.textContent =
-        '₹149 per year - less than one lunch out for a full year of expense tracking. Use the same Google email you sign in with in the Android app. Cancel anytime before renewal.';
+        '₹149 per year - less than one lunch out for a full year of expense tracking. Use the same Google email you sign in with in the Android app.';
     } else {
       subEl.textContent = 'Use the same Google email you sign in with in the Windows app.';
     }
@@ -130,7 +130,7 @@
   var tipEl = document.querySelector('.pay-email-check');
   if (tipEl && productParam === 'kharchlog') {
     tipEl.textContent = isKharchTrial
-      ? 'Paytm / bank mandate cancel also ends the trial immediately. The ₹9 trial fee is never refunded.'
+      ? 'The ₹9 trial fee is non-refundable. See terms for how yearly billing works.'
       : 'Install Kharch Log from Google Play after payment - sign in with this Google email.';
   }
   if (fineEl && productParam === 'kharchlog') {
@@ -367,58 +367,112 @@
     });
   }
 
+  function escapeHtml(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function showPayConfirm(buyer) {
+    return new Promise(function (resolve) {
+      var root = document.getElementById('pay-confirm');
+      var titleEl = document.getElementById('pay-confirm-title');
+      var msgEl = document.getElementById('pay-confirm-msg');
+      var metaEl = document.getElementById('pay-confirm-meta');
+      var okBtn = document.getElementById('pay-confirm-ok');
+      if (!root || !msgEl || !okBtn) {
+        resolve(true);
+        return;
+      }
+      var termsHref =
+        productParam === 'kharchlog' ? '../terms/kharch-log/' : '../terms/pdf-buddy/';
+      if (titleEl) {
+        titleEl.textContent = isKharchTrial ? 'Start your trial' : 'Confirm payment';
+      }
+      if (isKharchTrial) {
+        msgEl.innerHTML =
+          'You are paying <strong>₹9</strong> right now, and after 7 days you will be automatically charged <strong>₹149</strong> as per our ' +
+          '<a href="' +
+          termsHref +
+          '" target="_blank" rel="noopener">terms and conditions</a>.';
+      } else {
+        msgEl.innerHTML =
+          'Pay <strong>' +
+          escapeHtml(priceLabel()) +
+          '</strong> for ' +
+          escapeHtml(plan.label || 'your plan') +
+          ' as per our ' +
+          '<a href="' +
+          termsHref +
+          '" target="_blank" rel="noopener">terms and conditions</a>.';
+      }
+      if (metaEl) {
+        metaEl.textContent = [buyer.displayName, buyer.email, buyer.phone].filter(Boolean).join('\n');
+        metaEl.style.whiteSpace = 'pre-line';
+      }
+
+      function finish(ok) {
+        root.hidden = true;
+        document.removeEventListener('keydown', onKey);
+        root.querySelectorAll('[data-pay-confirm-dismiss]').forEach(function (el) {
+          el.removeEventListener('click', onCancel);
+        });
+        okBtn.removeEventListener('click', onOk);
+        resolve(ok);
+      }
+      function onCancel() {
+        finish(false);
+      }
+      function onOk() {
+        finish(true);
+      }
+      function onKey(e) {
+        if (e.key === 'Escape') finish(false);
+      }
+
+      root.querySelectorAll('[data-pay-confirm-dismiss]').forEach(function (el) {
+        el.addEventListener('click', onCancel);
+      });
+      okBtn.addEventListener('click', onOk);
+      document.addEventListener('keydown', onKey);
+      root.hidden = false;
+      okBtn.focus();
+    });
+  }
+
   if (payBtn) {
     payBtn.addEventListener('click', function () {
       var buyer = readBuyer();
       if (!buyer) return;
-      if (
-        !window.confirm(
-          isKharchTrial
-            ? 'Start 7-day trial for ₹9 (non-refundable).\nAfter 7 days we charge ₹149/year until you cancel.\nCancel the UPI mandate anytime before then to skip yearly billing - trial ends immediately.\n\n' +
-                buyer.displayName +
-                '\n' +
-                buyer.email +
-                '\n' +
-                buyer.phone +
-                '\n\nContinue?'
-            : 'Pay ' +
-                priceLabel() +
-                ' for ' +
-                (plan.label || 'Pdf Buddy') +
-                ' with:\n\n' +
-                buyer.displayName +
-                '\n' +
-                buyer.email +
-                '\n' +
-                buyer.phone +
-                '\n\nContinue?'
-        )
-      )
-        return;
-      setStatus('Creating checkout…');
-      payBtn.disabled = true;
-      createOrder({
-        email: buyer.email,
-        phone: buyer.phone,
-        firstName: buyer.firstName,
-        lastName: buyer.lastName,
-        name: buyer.displayName,
-        product: cfg.product || 'pdfbuddy',
-        planType: plan.planType,
-        currency: currency,
-        staging: !!cfg.staging
-      })
-        .then(function (data) {
-          if (!data || !data.ok) throw new Error((data && data.error) || 'Could not start checkout');
-          if (data.provider !== 'razorpay') {
-            throw new Error('Unexpected payment provider');
-          }
-          return openRazorpay(buyer, data);
+      showPayConfirm(buyer).then(function (ok) {
+        if (!ok) return;
+        setStatus('Creating checkout…');
+        payBtn.disabled = true;
+        createOrder({
+          email: buyer.email,
+          phone: buyer.phone,
+          firstName: buyer.firstName,
+          lastName: buyer.lastName,
+          name: buyer.displayName,
+          product: cfg.product || 'pdfbuddy',
+          planType: plan.planType,
+          currency: currency,
+          staging: !!cfg.staging
         })
-        .catch(function (e) {
-          setStatus(paymentFailMessage(e, 'Checkout failed. Please try again.'), true);
-          payBtn.disabled = false;
-        });
+          .then(function (data) {
+            if (!data || !data.ok) throw new Error((data && data.error) || 'Could not start checkout');
+            if (data.provider !== 'razorpay') {
+              throw new Error('Unexpected payment provider');
+            }
+            return openRazorpay(buyer, data);
+          })
+          .catch(function (e) {
+            setStatus(paymentFailMessage(e, 'Checkout failed. Please try again.'), true);
+            payBtn.disabled = false;
+          });
+      });
     });
   }
 })();
