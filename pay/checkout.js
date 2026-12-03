@@ -415,6 +415,7 @@
 
       function finish(ok) {
         root.hidden = true;
+        document.body.classList.remove('pay-confirm-open');
         document.removeEventListener('keydown', onKey);
         root.querySelectorAll('[data-pay-confirm-dismiss]').forEach(function (el) {
           el.removeEventListener('click', onCancel);
@@ -437,6 +438,7 @@
       });
       okBtn.addEventListener('click', onOk);
       document.addEventListener('keydown', onKey);
+      document.body.classList.add('pay-confirm-open');
       root.hidden = false;
       okBtn.focus();
     });
