@@ -80,17 +80,23 @@
       paypalWrap.classList.add('is-hidden');
     }
     if (currencyWrap) {
+      // Kharch Log is INR only. `display:flex` on .pay-currency can beat [hidden] in some browsers.
       currencyWrap.hidden = !allowUsd;
-      currencyWrap.querySelectorAll('.pay-currency__btn').forEach(function (b) {
-        b.classList.toggle('is-active', b.getAttribute('data-currency') === currency);
-      });
+      currencyWrap.style.display = allowUsd ? '' : 'none';
+      currencyWrap.setAttribute('aria-hidden', allowUsd ? 'false' : 'true');
+      if (allowUsd) {
+        currencyWrap.querySelectorAll('.pay-currency__btn').forEach(function (b) {
+          b.classList.toggle('is-active', b.getAttribute('data-currency') === currency);
+        });
+      }
     }
     if (phoneInput) {
       phoneInput.placeholder = currency === 'USD' ? '+1 555 123 4567' : '+91 98765 43210';
     }
     if (fineEl && productParam !== 'kharchlog') {
       fineEl.innerHTML =
-        '<a href="../download/" rel="noopener">Download free instead</a> · <a href="../pricing/">Back to pricing</a>';
+        '<a href="../download/" rel="noopener">Download free instead</a><br />' +
+        '<a href="../pricing/">Back to pricing</a>';
     }
   }
 
@@ -116,7 +122,7 @@
         '₹9 today (non-refundable trial fee). Full access for 7 days. Then ₹149 per year. Cancel the mandate anytime before day 7 to avoid the yearly charge - trial access ends immediately.';
     } else if (productParam === 'kharchlog') {
       subEl.textContent =
-        '₹149 per year - less than one lunch out for a full year of expense tracking. Prefer to try first? Start the ₹9 trial. Use the same Google email you sign in with in the Android app. Cancel anytime before renewal.';
+        '₹149 per year - less than one lunch out for a full year of expense tracking. Use the same Google email you sign in with in the Android app. Cancel anytime before renewal.';
     } else {
       subEl.textContent = 'Use the same Google email you sign in with in the Windows app.';
     }
@@ -129,8 +135,10 @@
   }
   if (fineEl && productParam === 'kharchlog') {
     fineEl.innerHTML = isKharchTrial
-      ? '<a href="?product=kharchlog&plan=yearly">Buy yearly - ₹149</a> · <a href="../pricing/#kharch-log">Back to pricing</a>'
-      : '<a href="?product=kharchlog&plan=trial">Start 7-day trial - ₹9</a> · <a href="../pricing/#kharch-log">Back to pricing</a>';
+      ? '<a href="?product=kharchlog&plan=yearly&currency=INR">Buy yearly - ₹149</a><br />' +
+        '<a href="../pricing/#kharch-log">Back to pricing</a>'
+      : '<a href="?product=kharchlog&plan=trial&currency=INR">Start 7-day trial - ₹9</a><br />' +
+        '<a href="../pricing/#kharch-log">Back to pricing</a>';
   }
   if (payBtn && isKharchTrial) {
     payBtn.textContent = 'Start trial - ₹9';

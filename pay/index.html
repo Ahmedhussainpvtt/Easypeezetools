@@ -3388,6 +3388,22 @@ transition: none;
         <button type="button" class="pay-currency__btn is-active" data-currency="INR">₹ INR</button>
         <button type="button" class="pay-currency__btn" data-currency="USD">$ USD</button>
       </div>
+      <script>
+        (function () {
+          try {
+            var q = new URLSearchParams(location.search);
+            var p = String(q.get('product') || '').toLowerCase();
+            if (p === 'kharchlog' || p === 'kharch' || p === 'expense') {
+              var w = document.getElementById('pay-currency-wrap');
+              if (w) {
+                w.hidden = true;
+                w.style.display = 'none';
+                w.setAttribute('aria-hidden', 'true');
+              }
+            }
+          } catch (_e) {}
+        })();
+      </script>
       <p class="pay-price" id="pay-price">₹299 <span class="pay-once" id="pay-once">/ year</span></p>
       <p class="pay-status" id="status" role="status" aria-live="assertive" hidden></p>
       <label class="pay-label" for="firstName">First name <span class="req" aria-hidden="true">*</span></label>
