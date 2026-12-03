@@ -6,48 +6,6 @@
   if (productParam !== 'kharchlog') productParam = 'pdfbuddy';
   cfg.product = productParam;
 
-  if (productParam === 'kharchlog') {
-    // Temporary: block web checkout until Play production is live.
-    var titleMaint = document.getElementById('pay-title');
-    var subMaint = document.getElementById('pay-sub');
-    var priceMaint = document.getElementById('pay-price');
-    var statusMaint = document.getElementById('status');
-    var payBtnMaint = document.getElementById('payBtn');
-    var currencyMaint = document.getElementById('pay-currency-wrap');
-    var fineMaint = document.getElementById('pay-fine');
-    var section = document.querySelector('main#main section.section');
-    if (titleMaint) titleMaint.textContent = 'Checkout under maintenance';
-    if (subMaint) {
-      subMaint.textContent =
-        'Kharch Log purchasing is paused right now. We will be back in the next 24 to 48 hours.';
-    }
-    if (priceMaint) priceMaint.hidden = true;
-    if (currencyMaint) {
-      currencyMaint.hidden = true;
-      currencyMaint.style.display = 'none';
-    }
-    if (payBtnMaint) {
-      payBtnMaint.hidden = true;
-      payBtnMaint.disabled = true;
-    }
-    if (section) {
-      section.querySelectorAll('label, input, .pay-email-check, #paypal-buttons').forEach(function (el) {
-        el.hidden = true;
-        if (el.style) el.style.display = 'none';
-      });
-    }
-    if (statusMaint) {
-      statusMaint.hidden = false;
-      statusMaint.textContent =
-        'Checkout under maintenance. Kharch Log purchasing will be back in the next 24 to 48 hours.';
-    }
-    if (fineMaint) {
-      fineMaint.innerHTML =
-        '<a href="../pricing/#kharch-log">Back to pricing</a> · <a href="https://kharchlog.com/">kharchlog.com</a>';
-    }
-    return;
-  }
-
   var planKey = (params.get('plan') || (productParam === 'kharchlog' ? 'yearly' : 'yearly')).toLowerCase();
   if (productParam === 'kharchlog') {
     if (planKey === 'trial') planKey = 'trial';
