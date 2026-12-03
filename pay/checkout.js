@@ -258,7 +258,14 @@
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     }).then(function (r) {
-      return r.json();
+      return r.json().then(function (data) {
+        if (!data) data = {};
+        if (!r.ok && !data.error) {
+          data.error = 'Could not start checkout';
+          data.ok = false;
+        }
+        return data;
+      });
     });
   }
 
