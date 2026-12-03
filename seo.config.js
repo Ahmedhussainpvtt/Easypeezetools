@@ -169,7 +169,7 @@ module.exports = {
     '/': {
       title: 'Eazy Peeze Apps - Pdf Buddy & Kharch Log',
       description:
-        'Pdf Buddy: a 100% local Windows PDF editor from ₹299/year. Kharch Log: try 7 days for ₹9, then ₹149/year. Your data stays yours.',
+        'Pdf Buddy: a 100% local Windows PDF editor from ₹299/year. Kharch Log: ₹149/year. Your data stays yours.',
       changefreq: 'weekly',
       priority: 1.0,
       schemaType: 'WebSite',
@@ -189,7 +189,7 @@ module.exports = {
     '/products/kharch-log/': {
       title: 'Kharch Log - Best Free Expense Tracker for Android India | UPI SMS + Google Sheets',
       description:
-        'Android expense tracker that logs UPI and bank SMS in seconds into your own Google Sheet. No bank login, no ads. Try 7 days for ₹9, then ₹149/year.',
+        'Android expense tracker that logs UPI and bank SMS in seconds into your own Google Sheet. No bank login, no ads. ₹149/year.',
       priority: 0.9,
       changefreq: 'weekly',
       faqFromDetails: true,
@@ -220,7 +220,7 @@ module.exports = {
     },
     '/pricing/': {
       title: 'Pricing - Pdf Buddy & Kharch Log | Eazy Peeze Apps',
-      description: 'Pdf Buddy from ₹299/year. Kharch Log: ₹9 trial, then ₹149/year. Prices in INR for India.',
+      description: 'Pdf Buddy from ₹299/year. Kharch Log ₹149/year. Prices in INR for India.',
       priority: 0.8,
       changefreq: 'weekly',
       dateModified: '2026-12-02',

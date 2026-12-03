@@ -8,7 +8,7 @@
 <!-- /Analytics -->
 <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Kharch Log - Best Free Expense Tracker for Android India | UPI SMS + Google Sheets</title>
-  <meta name="description" content="Android expense tracker that logs UPI and bank SMS in seconds into your own Google Sheet. No bank login, no ads. Try 7 days for ₹9, then ₹149/year." />
+  <meta name="description" content="Android expense tracker that logs UPI and bank SMS in seconds into your own Google Sheet. No bank login, no ads. ₹149/year." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="canonical" href="https://easypeeze.com/products/kharch-log/" />
   <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin data-perf-font />
@@ -1556,6 +1556,96 @@ border-color: #b6e5c6;
 margin-top: 16px;
 font-size: 0.85rem;
 color: var(--muted);
+}
+.pay-confirm[hidden] {
+display: none !important;
+}
+.pay-confirm:not([hidden]) {
+display: flex;
+position: fixed;
+inset: 0;
+z-index: 10050;
+align-items: center;
+justify-content: center;
+padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+box-sizing: border-box;
+}
+.pay-confirm__backdrop {
+position: absolute;
+inset: 0;
+background: rgba(8, 25, 42, 0.58);
+-webkit-backdrop-filter: blur(2px);
+backdrop-filter: blur(2px);
+}
+.pay-confirm__card {
+position: relative;
+z-index: 1;
+width: min(100%, 420px);
+max-height: min(88vh, 560px);
+overflow: auto;
+background: #fff;
+border-radius: 18px;
+box-shadow: 0 18px 48px rgba(8, 25, 42, 0.28);
+display: flex;
+flex-direction: column;
+}
+.pay-confirm__accent {
+height: 5px;
+width: 100%;
+flex-shrink: 0;
+background: linear-gradient(90deg, var(--primary), var(--secondary));
+border-radius: 18px 18px 0 0;
+}
+.pay-confirm__body {
+padding: 22px 22px 8px;
+}
+.pay-confirm__title {
+margin: 0 0 10px;
+font-size: 1.25rem;
+font-weight: 800;
+letter-spacing: -0.02em;
+color: var(--ink, #102a43);
+}
+.pay-confirm__msg {
+margin: 0 0 14px;
+font-size: 0.98rem;
+line-height: 1.45;
+color: var(--muted, #5b6b7c);
+}
+.pay-confirm__msg a {
+color: var(--primary-text, var(--primary));
+font-weight: 700;
+text-decoration: underline;
+}
+.pay-confirm__meta {
+margin: 0;
+padding: 12px 14px;
+border-radius: 12px;
+background: #f3f7fb;
+border: 1px solid #d7e3ef;
+font-size: 0.92rem;
+line-height: 1.45;
+color: var(--ink, #102a43);
+white-space: pre-line;
+}
+.pay-confirm__actions {
+display: flex;
+gap: 10px;
+padding: 16px 22px 22px;
+}
+.pay-confirm__actions .btn {
+flex: 1;
+min-height: 48px;
+margin: 0;
+}
+.pay-confirm__cancel {
+background: #fff !important;
+color: var(--primary-text, var(--primary)) !important;
+border: 2px solid var(--secondary, #00c2b2) !important;
+box-shadow: none !important;
+}
+body.pay-confirm-open {
+overflow: hidden;
 }
 .pay-steps {
 margin: 8px 0 0;
@@ -3270,13 +3360,13 @@ transition: none;
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Eazy Peeze Apps" />
   <meta property="og:title" content="Kharch Log - Best Free Expense Tracker for Android India | UPI SMS + Google Sheets" />
-  <meta property="og:description" content="Android expense tracker that logs UPI and bank SMS in seconds into your own Google Sheet. No bank login, no ads. Try 7 days for ₹9, then ₹149/year." />
+  <meta property="og:description" content="Android expense tracker that logs UPI and bank SMS in seconds into your own Google Sheet. No bank login, no ads. ₹149/year." />
   <meta property="og:url" content="https://easypeeze.com/products/kharch-log/" />
   <meta property="og:image" content="https://easypeeze.com/og-image.jpg" />
   <meta property="og:locale" content="en_IN" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Kharch Log - Best Free Expense Tracker for Android India | UPI SMS + Google Sheets" />
-  <meta name="twitter:description" content="Android expense tracker that logs UPI and bank SMS in seconds into your own Google Sheet. No bank login, no ads. Try 7 days for ₹9, then ₹149/year." />
+  <meta name="twitter:description" content="Android expense tracker that logs UPI and bank SMS in seconds into your own Google Sheet. No bank login, no ads. ₹149/year." />
   <meta name="twitter:image" content="https://easypeeze.com/og-image.jpg" />
   <script type="application/ld+json" id="seo-jsonld">
 {
@@ -3315,7 +3405,7 @@ transition: none;
         "@id": "https://easypeeze.com/products/kharch-log/#webpage",
         "url": "https://easypeeze.com/products/kharch-log/",
         "name": "Kharch Log - Best Free Expense Tracker for Android India | UPI SMS + Google Sheets",
-        "description": "Android expense tracker that logs UPI and bank SMS in seconds into your own Google Sheet. No bank login, no ads. Try 7 days for ₹9, then ₹149/year.",
+        "description": "Android expense tracker that logs UPI and bank SMS in seconds into your own Google Sheet. No bank login, no ads. ₹149/year.",
         "isPartOf": {
           "@id": "https://easypeeze.com/#website"
         },
@@ -3408,7 +3498,7 @@ transition: none;
             "name": "How much does Kharch Log cost?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Start a 7-day trial for ₹9 (non-refundable). Then ₹149 per year - less than one lunch. Cancel anytime. No ads, no premium tier. People who already bought lifetime keep lifetime."
+              "text": "₹149 per year - less than one lunch. Cancel anytime. No ads, no premium tier. Optional ₹9 trial (7 days) is on the pricing page. People who already bought lifetime keep lifetime."
             }
           },
           {
@@ -3475,7 +3565,7 @@ transition: none;
       ],
       "installUrl": "https://play.google.com/store/apps/details?id=com.kharchlog.app",
       "downloadUrl": "https://play.google.com/store/apps/details?id=com.kharchlog.app",
-      "description": "Android expense tracker that logs UPI and bank SMS in seconds into your own Google Sheet. No bank login, no ads. Try 7 days for ₹9, then ₹149/year - less than one lunch.",
+      "description": "Android expense tracker that logs UPI and bank SMS in seconds into your own Google Sheet. No bank login, no ads. ₹149/year - less than one lunch.",
       "inLanguage": [
         "en",
         "hi",
@@ -3569,7 +3659,7 @@ transition: none;
           "@type": "HowToStep",
           "position": 1,
           "name": "Install Kharch Log from Google Play",
-          "text": "Kharch Log runs on Android 7 or newer. Start a 7-day trial for ₹9, or go yearly at ₹149."
+          "text": "Kharch Log runs on Android 7 or newer. Yearly access is ₹149. An optional ₹9 trial is on the pricing page."
         },
         {
           "@type": "HowToStep",
@@ -3644,9 +3734,9 @@ transition: none;
         <p class="hero__lead">Kharch Log reads the bank and UPI SMS your phone already gets and turns each one into a clean expense or income row: amount, payee, payment mode and date. PhonePe, Google Pay, Paytm, cards and cash all land in one money book, and every row is saved to a Google Sheet in your own Drive. No bank login, no ads.</p>
         <div class="hero__actions">
           <a class="btn btn--primary" href="https://play.google.com/store/apps/details?id=com.kharchlog.app" rel="noopener">Get it on Google Play</a>
-          <a class="btn btn--ghost" href="../../pricing/#kharch-log">Try ₹9 · ₹149/year</a>
+          <a class="btn btn--ghost" href="../../pricing/#kharch-log">₹149/year</a>
         </div>
-        <p class="hero__meta">Live on Google Play · Android 7 or newer · 7-day trial ₹9, then ₹149/year · 10 languages</p>
+        <p class="hero__meta">Live on Google Play · Android 7 or newer · ₹149/year · 10 languages</p>
         <ul class="bv-pills" aria-label="Highlights">
           <li>No bank login</li>
           <li>Your own Google Sheet</li>
@@ -3831,7 +3921,7 @@ transition: none;
     <section class="section" aria-labelledby="kl-all">
       <div class="section__head">
         <h2 id="kl-all">Every feature in Kharch Log</h2>
-        <p>All of it is included with the ₹9 trial and the ₹149/year plan. No tiers, no add-ons.</p>
+        <p>All of it is included with the ₹149/year plan. No tiers, no add-ons.</p>
       </div>
       <div class="feature-grid">
         <div class="feature"><h3>Bank SMS auto-capture</h3><p>Debit and credit SMS from Indian banks become rows within seconds, even when the app is closed.</p></div>
@@ -3892,7 +3982,7 @@ transition: none;
             <tr><th>Checks unclear entries</th><td>Yes, Needs review inbox</td><td>Varies</td><td>Not needed</td><td>Not needed</td></tr>
             <tr><th>Track money you lent</th><td>Yes, with due dates</td><td>Rarely</td><td>Sometimes</td><td>Build it yourself</td></tr>
             <tr><th>Ads, loans or card offers</th><td>None</td><td>Often</td><td>Often on free plans</td><td>None</td></tr>
-            <tr><th>Price</th><td>₹9 trial, then ₹149/year</td><td>Free with offers, or monthly</td><td>Free with ads, or monthly</td><td>Free, your time</td></tr>
+            <tr><th>Price</th><td>₹149/year</td><td>Free with offers, or monthly</td><td>Free with ads, or monthly</td><td>Free, your time</td></tr>
           </tbody>
         </table>
       </div>
@@ -3907,7 +3997,7 @@ transition: none;
         <li><strong>Anyone who lends money</strong> to friends or family and wants due dates and polite reminders.</li>
       </ul>
       <h2>What it costs</h2>
-      <p><strong>Try everything for 7 days for ₹9</strong> (trial fee is non-refundable). Use SMS capture, Sheets sync, Credits, voice entry - the full platform. If you like it, keep going at <strong>₹149 a year</strong>, which is less than one lunch out for a whole year of expense tracking. Cancel anytime during the trial or later; cancelling the payment mandate ends access right away. Existing lifetime customers keep lifetime. See <a href="../../pricing/#kharch-log">pricing</a>.</p>
+      <p><strong>₹149 a year</strong> - less than one lunch out - for SMS capture, Sheets sync, Credits, voice entry and the full platform. Cancel anytime before renewal. Existing lifetime customers keep lifetime. An optional ₹9 trial (7 days) is on the <a href="../../pricing/#kharch-log">pricing</a> page.</p>
       <h2>Privacy and security</h2>
       <ul>
         <li>Your expenses are saved to your own Google Sheet. We do not keep a copy of your ledger.</li>
@@ -3937,7 +4027,7 @@ transition: none;
         <details><summary>Can I add cash expenses?</summary><p>Yes. Tap + to add any expense or income with category, payment mode, payee and notes, or use the voice assistant and just say it.</p></details>
         <details><summary>Can I track money I lent to friends?</summary><p>Yes. Credits keeps money given, money back and what is still due for each person, with a due date reminder, a one-tap WhatsApp reminder and a PDF bill with your UPI QR.</p></details>
         <details><summary>Can I share a payment receipt?</summary><p>Yes. Open any transaction and tap Share to send a clean receipt with the amount, date, mode and UPI reference, or save it as a PDF bill with your UPI ID and a Pay QR.</p></details>
-        <details><summary>How much does Kharch Log cost?</summary><p>Start a 7-day trial for ₹9 (non-refundable). Then ₹149 per year - less than one lunch. Cancel anytime. No ads, no premium tier. People who already bought lifetime keep lifetime.</p></details>
+        <details><summary>How much does Kharch Log cost?</summary><p>₹149 per year - less than one lunch. Cancel anytime. No ads, no premium tier. Optional ₹9 trial (7 days) is on the pricing page. People who already bought lifetime keep lifetime.</p></details>
         <details><summary>Which languages does it support?</summary><p>English, Hindi, Telugu, Urdu, Chinese, Japanese, Korean, French, Spanish and German. Pick one in Settings and the whole app follows.</p></details>
         <details><summary>Is there an iPhone version?</summary><p>Not yet. iPhone does not allow apps to read SMS, so Kharch Log is Android only. Your Google Sheet still opens on iPhone and the web.</p></details>
         <details><summary>Can I export my expenses to Excel?</summary><p>Yes. Your data is already a Google Sheet, so you can download it as Excel or CSV, or share it with family or your CA, any time.</p></details>
@@ -3946,7 +4036,7 @@ transition: none;
 
     <section class="cta-band" aria-labelledby="kl-cta">
       <h2 id="kl-cta">Stop typing expenses. Start seeing them.</h2>
-      <p>UPI and bank SMS logged in seconds, in a Google Sheet you own. Try ₹9 for 7 days, then ₹149/year.</p>
+      <p>UPI and bank SMS logged in seconds, in a Google Sheet you own. ₹149/year - less than one lunch. See <a href="../../pricing/#kharch-log">pricing</a> for the optional ₹9 trial.</p>
       <a class="btn btn--primary" href="https://play.google.com/store/apps/details?id=com.kharchlog.app" rel="noopener">Get it on Google Play</a>
       <p class="cta-band__support">Full guides on <a href="https://kharchlog.com/" rel="noopener">kharchlog.com</a> · Questions? <a href="mailto:support@easypeeze.com">support@easypeeze.com</a></p>
     </section>

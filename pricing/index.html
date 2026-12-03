@@ -8,7 +8,7 @@
 <!-- /Analytics -->
 <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Pricing - Pdf Buddy & Kharch Log | Eazy Peeze Apps</title>
-  <meta name="description" content="Pdf Buddy from ₹299/year. Kharch Log: ₹9 trial, then ₹149/year. Prices in INR for India." />
+  <meta name="description" content="Pdf Buddy from ₹299/year. Kharch Log ₹149/year. Prices in INR for India." />
   <meta name="keywords" content="pdf editor, free pdf editor, best pdf editor, pdf editor free download, best free pdf editor, pdf editor windows, free pdf editor windows, best pdf editor for windows, best pdf editor for windows 10, best pdf editor for windows 11, pdf editor free offline, desktop pdf editor, pdf editor software, edit pdf file, edit pdf text, add text to pdf, type on pdf free, pdf text editor, edit scanned pdf, ocr pdf editor, pdf digital signature, sign pdf digitally, pdf form filler free, fill and sign pdf, convert pdf to editable word, pdf to word editable free, convert scanned pdf to editable pdf, pdf editor free no sign up, online pdf editor free no sign up, pdf filler free online, pdf editor online free without watermark, modify pdf, pdf writer free, pdf reader and editor, free pdf annotator, cheap pdf editor, buy pdf editor, pdf editor without subscription, open source pdf editor, foxit pdf" />
   <meta name="author" content="Eazy Peeze Apps" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -1565,6 +1565,96 @@ border-color: #b6e5c6;
 margin-top: 16px;
 font-size: 0.85rem;
 color: var(--muted);
+}
+.pay-confirm[hidden] {
+display: none !important;
+}
+.pay-confirm:not([hidden]) {
+display: flex;
+position: fixed;
+inset: 0;
+z-index: 10050;
+align-items: center;
+justify-content: center;
+padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+box-sizing: border-box;
+}
+.pay-confirm__backdrop {
+position: absolute;
+inset: 0;
+background: rgba(8, 25, 42, 0.58);
+-webkit-backdrop-filter: blur(2px);
+backdrop-filter: blur(2px);
+}
+.pay-confirm__card {
+position: relative;
+z-index: 1;
+width: min(100%, 420px);
+max-height: min(88vh, 560px);
+overflow: auto;
+background: #fff;
+border-radius: 18px;
+box-shadow: 0 18px 48px rgba(8, 25, 42, 0.28);
+display: flex;
+flex-direction: column;
+}
+.pay-confirm__accent {
+height: 5px;
+width: 100%;
+flex-shrink: 0;
+background: linear-gradient(90deg, var(--primary), var(--secondary));
+border-radius: 18px 18px 0 0;
+}
+.pay-confirm__body {
+padding: 22px 22px 8px;
+}
+.pay-confirm__title {
+margin: 0 0 10px;
+font-size: 1.25rem;
+font-weight: 800;
+letter-spacing: -0.02em;
+color: var(--ink, #102a43);
+}
+.pay-confirm__msg {
+margin: 0 0 14px;
+font-size: 0.98rem;
+line-height: 1.45;
+color: var(--muted, #5b6b7c);
+}
+.pay-confirm__msg a {
+color: var(--primary-text, var(--primary));
+font-weight: 700;
+text-decoration: underline;
+}
+.pay-confirm__meta {
+margin: 0;
+padding: 12px 14px;
+border-radius: 12px;
+background: #f3f7fb;
+border: 1px solid #d7e3ef;
+font-size: 0.92rem;
+line-height: 1.45;
+color: var(--ink, #102a43);
+white-space: pre-line;
+}
+.pay-confirm__actions {
+display: flex;
+gap: 10px;
+padding: 16px 22px 22px;
+}
+.pay-confirm__actions .btn {
+flex: 1;
+min-height: 48px;
+margin: 0;
+}
+.pay-confirm__cancel {
+background: #fff !important;
+color: var(--primary-text, var(--primary)) !important;
+border: 2px solid var(--secondary, #00c2b2) !important;
+box-shadow: none !important;
+}
+body.pay-confirm-open {
+overflow: hidden;
 }
 .pay-steps {
 margin: 8px 0 0;
@@ -3275,7 +3365,7 @@ transition: none;
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Eazy Peeze Apps" />
   <meta property="og:title" content="Pricing - Pdf Buddy &amp; Kharch Log | Eazy Peeze Apps" />
-  <meta property="og:description" content="Pdf Buddy from ₹299/year. Kharch Log: ₹9 trial, then ₹149/year. Prices in INR for India." />
+  <meta property="og:description" content="Pdf Buddy from ₹299/year. Kharch Log ₹149/year. Prices in INR for India." />
   <meta property="og:url" content="https://easypeeze.com/pricing/" />
   <meta property="og:image" content="https://easypeeze.com/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -3283,7 +3373,7 @@ transition: none;
   <meta property="og:locale" content="en_IN" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Pricing - Pdf Buddy &amp; Kharch Log | Eazy Peeze Apps" />
-  <meta name="twitter:description" content="Pdf Buddy from ₹299/year. Kharch Log: ₹9 trial, then ₹149/year. Prices in INR for India." />
+  <meta name="twitter:description" content="Pdf Buddy from ₹299/year. Kharch Log ₹149/year. Prices in INR for India." />
   <meta name="twitter:image" content="https://easypeeze.com/og-image.jpg" />
   
   <script type="application/ld+json">
@@ -3351,7 +3441,7 @@ transition: none;
         "@id": "https://easypeeze.com/pricing/#webpage",
         "url": "https://easypeeze.com/pricing/",
         "name": "Pricing - Pdf Buddy & Kharch Log | Eazy Peeze Apps",
-        "description": "Pdf Buddy from ₹299/year. Kharch Log: ₹9 trial, then ₹149/year. Prices in INR for India.",
+        "description": "Pdf Buddy from ₹299/year. Kharch Log ₹149/year. Prices in INR for India.",
         "isPartOf": {
           "@id": "https://easypeeze.com/#website"
         },
@@ -3478,25 +3568,8 @@ transition: none;
 
     <section class="section" id="kharch-log" aria-labelledby="kl-price-title">
       <h2 id="kl-price-title">Kharch Log (Android expense tracker)</h2>
-      <p class="section-lead"><strong>Your data stays yours</strong> - every expense syncs to your own Google Sheet. Try the platform for ₹9, then keep it for less than one lunch a year. INR only.</p>
-      <div class="pricing-grid">
-        <div class="pricing-tease pricing-tease--page" style="margin:0;">
-          <p class="pricing-tease__kicker">7-day trial · INR only</p>
-          <h3>
-            <span>₹9</span>
-            <span style="font-size:1rem;font-weight:600;">trial fee</span>
-          </h3>
-          <p class="pricing-tease__hook">Try the full platform for 7 days. If it feels right, continue. If not, cancel anytime and stop - no yearly charge.</p>
-          <ul class="pricing-tease__points">
-            <li>Full access: SMS capture, Sheets, Credits, voice</li>
-            <li>₹9 today (non-refundable trial fee)</li>
-            <li>Cancel the mandate anytime - trial ends immediately</li>
-            <li>After 7 days: ₹149/year unless you cancel</li>
-          </ul>
-          <p class="hero__actions" style="justify-content:center;margin-top:18px;">
-            <a class="btn" href="../pay/?product=kharchlog&amp;plan=trial&amp;currency=INR">Start trial - ₹9</a>
-          </p>
-        </div>
+      <p class="section-lead"><strong>Your data stays yours</strong> - every expense syncs to your own Google Sheet. ₹149 a year - less than one lunch. INR only.</p>
+      <div class="pricing-grid pricing-grid--narrow">
         <div class="pricing-tease pricing-tease--page" style="margin:0;">
           <p class="pricing-tease__kicker">Yearly · INR only</p>
           <h3>
@@ -3510,11 +3583,12 @@ transition: none;
             <li>Google Sheets sync - your own Sheet</li>
             <li>Cancel anytime before renewal</li>
           </ul>
-          <p class="hero__actions" style="justify-content:center;margin-top:18px;">
+          <p class="hero__actions" style="justify-content:center;margin-top:18px;flex-wrap:wrap;">
             <a class="btn" href="../pay/?product=kharchlog&amp;plan=yearly&amp;currency=INR">Buy yearly - ₹149</a>
+            <a class="btn btn--ghost" href="../pay/?product=kharchlog&amp;plan=trial&amp;currency=INR">Start trial for ₹9 (7 days)</a>
           </p>
           <p style="margin-top:12px;font-size:.9rem;color:var(--muted);text-align:center;">
-            Old app links that say "Buy Lifetime" open this yearly plan. Existing lifetime customers keep lifetime.
+            Trial fee is non-refundable. After 7 days, yearly billing starts unless you cancel. Old app links that say "Buy Lifetime" open this yearly plan. Existing lifetime customers keep lifetime.
           </p>
         </div>
       </div>
@@ -3525,7 +3599,7 @@ transition: none;
 
     <section class="section seo-block">
       <h2>Why this pricing model</h2>
-      <p>Online PDF sites monetize uploads and caps. We monetize a desktop license after a fair free daily try - and we don't need your IDs on our servers to edit a PDF. Kharch Log stays cheap because your spreadsheet lives in <em>your</em> Google account: try it for ₹9, then ₹149 a year - less than one lunch - for ongoing SMS parsers and Android updates. Cancel whenever you want.</p>
+      <p>Online PDF sites monetize uploads and caps. We monetize a desktop license after a fair free daily try - and we don't need your IDs on our servers to edit a PDF. Kharch Log stays cheap because your spreadsheet lives in <em>your</em> Google account: ₹149 a year - less than one lunch - for ongoing SMS parsers and Android updates. Cancel whenever you want.</p>
       <p style="color:var(--muted);">Questions? <a href="mailto:support@easypeeze.com">support@easypeeze.com</a> - <a href="../refund/">Refunds</a> - <a href="../about/">About</a> - <a href="../contact/">Contact</a></p>
     </section>
 
