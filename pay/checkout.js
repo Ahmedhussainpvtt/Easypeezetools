@@ -13,8 +13,28 @@
   } else if (planKey !== 'lifetime') {
     planKey = 'yearly';
   }
-  var plan = (cfg.plans && cfg.plans[planKey]) || cfg.plans.yearly || cfg.plans.lifetime;
+  // Pay page cfg defaults to Pdf Buddy plans. Never fall back those for Kharch Log
+  // or trial UI (₹9 copy) quietly creates a yearly ₹149 subscription.
+  var KHARCH_PLANS = {
+    trial: {
+      planType: 'trial',
+      amountInr: 9,
+      label: 'Kharch Log 7-day trial',
+      once: 'trial fee'
+    },
+    yearly: {
+      planType: 'yearly',
+      amountInr: 149,
+      label: 'Kharch Log Yearly',
+      once: '/ year'
+    }
+  };
+  var plan =
+    productParam === 'kharchlog'
+      ? KHARCH_PLANS[planKey] || KHARCH_PLANS.yearly
+      : (cfg.plans && cfg.plans[planKey]) || cfg.plans.yearly || cfg.plans.lifetime;
   var isKharchTrial = productParam === 'kharchlog' && planKey === 'trial';
+  var checkoutPlanType = (plan && plan.planType) || planKey;
   // USD is enabled for Pdf Buddy only; Kharch Log is INR only.
   var requestedCurrency = (params.get('currency') || 'INR').toUpperCase();
   var allowUsd = productParam === 'pdfbuddy' && cfg.usdEnabled !== false;
@@ -295,7 +315,7 @@
           lastName: buyer.lastName,
           name: fullName,
           product: cfg.product || 'pdfbuddy',
-          planType: plan.planType,
+          planType: checkoutPlanType,
           currency: orderData.currency || currency
         },
         theme: { color: '#0085FF' },
@@ -305,7 +325,7 @@
           q.set('firstName', buyer.firstName);
           q.set('lastName', buyer.lastName);
           q.set('product', cfg.product || 'pdfbuddy');
-          q.set('plan', plan.planType);
+          q.set('plan', checkoutPlanType);
           q.set('phone', buyer.phone || '');
           if (response.razorpay_payment_id) q.set('payment_id', response.razorpay_payment_id);
           if (response.razorpay_order_id) q.set('order_id', response.razorpay_order_id);
@@ -432,7 +452,7 @@
           lastName: buyer.lastName,
           name: buyer.displayName,
           product: cfg.product || 'pdfbuddy',
-          planType: plan.planType,
+          planType: checkoutPlanType,
           currency: currency,
           staging: !!cfg.staging
         })
