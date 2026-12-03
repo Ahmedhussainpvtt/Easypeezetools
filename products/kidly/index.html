@@ -3064,6 +3064,27 @@ line-height: 1.2;
 }
 .pricing-tease .hero__actions {
 justify-content: center;
+flex-direction: column;
+align-items: stretch;
+flex-wrap: nowrap;
+width: 100%;
+max-width: 360px;
+margin-left: auto;
+margin-right: auto;
+}
+.pricing-tease .hero__actions > .btn:not(.btn--play) {
+width: 100%;
+max-width: 100%;
+box-sizing: border-box;
+min-height: 48px;
+flex: 0 0 auto;
+}
+.pricing-tease .hero__actions > .btn:not(.btn--ghost):not(.btn--play) {
+border: 2px solid transparent;
+}
+.pricing-tease .hero__actions > .btn--play {
+align-self: center;
+width: auto;
 }
 .product-card__body {
 display: flex;

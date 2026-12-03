@@ -3073,6 +3073,27 @@ line-height: 1.2;
 }
 .pricing-tease .hero__actions {
 justify-content: center;
+flex-direction: column;
+align-items: stretch;
+flex-wrap: nowrap;
+width: 100%;
+max-width: 360px;
+margin-left: auto;
+margin-right: auto;
+}
+.pricing-tease .hero__actions > .btn:not(.btn--play) {
+width: 100%;
+max-width: 100%;
+box-sizing: border-box;
+min-height: 48px;
+flex: 0 0 auto;
+}
+.pricing-tease .hero__actions > .btn:not(.btn--ghost):not(.btn--play) {
+border: 2px solid transparent;
+}
+.pricing-tease .hero__actions > .btn--play {
+align-self: center;
+width: auto;
 }
 .product-card__body {
 display: flex;
@@ -3583,7 +3604,7 @@ transition: none;
             <li>Google Sheets sync - your own Sheet</li>
             <li>Cancel anytime before renewal</li>
           </ul>
-          <p class="hero__actions" style="justify-content:center;margin-top:18px;flex-wrap:wrap;">
+          <p class="hero__actions" style="margin-top:18px;">
             <a class="btn" href="../pay/?product=kharchlog&amp;plan=yearly&amp;currency=INR">Buy yearly - ₹149</a>
             <a class="btn btn--ghost" href="../pay/?product=kharchlog&amp;plan=trial&amp;currency=INR">Start trial for ₹9 (7 days)</a>
           </p>

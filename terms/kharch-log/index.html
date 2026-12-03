@@ -3073,6 +3073,27 @@ line-height: 1.2;
 }
 .pricing-tease .hero__actions {
 justify-content: center;
+flex-direction: column;
+align-items: stretch;
+flex-wrap: nowrap;
+width: 100%;
+max-width: 360px;
+margin-left: auto;
+margin-right: auto;
+}
+.pricing-tease .hero__actions > .btn:not(.btn--play) {
+width: 100%;
+max-width: 100%;
+box-sizing: border-box;
+min-height: 48px;
+flex: 0 0 auto;
+}
+.pricing-tease .hero__actions > .btn:not(.btn--ghost):not(.btn--play) {
+border: 2px solid transparent;
+}
+.pricing-tease .hero__actions > .btn--play {
+align-self: center;
+width: auto;
 }
 .product-card__body {
 display: flex;
@@ -3476,10 +3497,11 @@ transition: none;
     
     
     
+    
     <div class="page-hero section">
       <p class="crumbs"><a href="/">Home</a> / <a href="/terms/">Terms</a> / Kharch Log</p>
       <h1>Kharch Log Terms of Service</h1>
-      <p class="meta">Last updated 2026-11-28 - Eazy Peeze Apps - Contact: <a href="mailto:support@easypeeze.com">support@easypeeze.com</a></p>
+      <p class="meta">Last updated 2026-12-02 - Eazy Peeze Apps - Contact: <a href="mailto:support@easypeeze.com">support@easypeeze.com</a></p>
     </div>
     <article id="legal-body" class="section legal-page__content prose">
 
@@ -3496,11 +3518,11 @@ transition: none;
       </ul>
       <h2>What the product does</h2>
       <ul>
-        <li>Kharch Log tracks expenses on Android. New plans are ₹149 per year. You may start a 7-day trial for a ₹9 non-refundable trial fee; after 7 days yearly billing starts unless you cancel the payment mandate earlier. Cancelling the mandate (including in Paytm or your bank) ends trial access immediately. Customers who already bought lifetime keep lifetime access. Current prices are shown on the pricing page.</li>
+        <li>Kharch Log tracks expenses on Android. New plans are ₹149 per year. You may start a 7-day trial for a ₹9 non-refundable trial fee; after 7 days yearly billing starts unless you cancel the payment mandate earlier. Cancelling the mandate during the trial (including in Paytm or your bank) ends trial access immediately and stops yearly billing from starting. If you cancel after a yearly charge has succeeded, you keep access until that paid year ends and no further renewals are charged. Customers who already bought lifetime keep lifetime access. Current prices are shown on the pricing page.</li>
         <li>It is not tax, accounting, investment, or legal advice. Please review your records before relying on them.</li>
       </ul>
       <h2>Payment</h2>
-      <p>You pay in Indian rupees through our payment partners. Yearly plans renew until cancelled. The ₹9 trial fee is non-refundable even if you cancel the trial. Existing lifetime unlocks stay one-time. Digital unlocks are generally non-refundable once activated, except where required by law or outlined in our <a href="/refund/">refund policy</a>.</p>
+      <p>You pay in Indian rupees through our payment partners. Yearly plans renew until cancelled. Cancelling a yearly plan stops future renewals; you keep access through the end of the period you already paid for. There is no prorated refund for unused days in a started year, except where required by law or outlined in our <a href="/refund/">refund policy</a>. The ₹9 trial fee is non-refundable even if you cancel the trial. Existing lifetime unlocks stay one-time. Digital unlocks are generally non-refundable once activated, except where required by law or outlined in our refund policy.</p>
       <h2>Acceptable use</h2>
       <ul>
         <li>Do not use the app for unlawful purposes.</li>

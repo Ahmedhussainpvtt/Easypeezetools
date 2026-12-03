@@ -3070,6 +3070,27 @@ line-height: 1.2;
 }
 .pricing-tease .hero__actions {
 justify-content: center;
+flex-direction: column;
+align-items: stretch;
+flex-wrap: nowrap;
+width: 100%;
+max-width: 360px;
+margin-left: auto;
+margin-right: auto;
+}
+.pricing-tease .hero__actions > .btn:not(.btn--play) {
+width: 100%;
+max-width: 100%;
+box-sizing: border-box;
+min-height: 48px;
+flex: 0 0 auto;
+}
+.pricing-tease .hero__actions > .btn:not(.btn--ghost):not(.btn--play) {
+border: 2px solid transparent;
+}
+.pricing-tease .hero__actions > .btn--play {
+align-self: center;
+width: auto;
 }
 .product-card__body {
 display: flex;
@@ -3466,7 +3487,7 @@ transition: none;
     <div class="page-hero section">
       <p class="crumbs"><a href="/">Home</a> / Refund policy</p>
       <h1>Refund policy</h1>
-      <p class="meta">Last updated 2026-09-14 - Eazy Peeze Apps - <a href="mailto:support@easypeeze.com">support@easypeeze.com</a></p>
+      <p class="meta">Last updated 2026-12-02 - Eazy Peeze Apps - <a href="mailto:support@easypeeze.com">support@easypeeze.com</a></p>
     </div>
     <article class="section legal-page__content prose">
       <p>
@@ -3514,7 +3535,8 @@ transition: none;
       <p>
         The ₹9 trial fee starts a 7-day trial and is never refunded.
         If you cancel the payment mandate (in the app, Paytm, or your bank) before day 7, trial access ends immediately and yearly billing does not start.
-        After a successful ₹149 yearly charge, renewals continue until cancelled; fees for a started year follow the general rules above.
+        After a successful ₹149 yearly charge, renewals continue until cancelled.
+        If you cancel during a paid year, you keep access until that year ends; further renewals stop, and there is no prorated refund for unused days unless law requires otherwise.
         Customers who already purchased lifetime keep lifetime access.
       </p>
 
@@ -3522,7 +3544,7 @@ transition: none;
       <p>
         Yearly plans may renew via the payment provider until cancelled.
         Cancel future renewals through the provider tools or by emailing us before the next billing date.
-        Fees already charged for a started period follow the rules above.
+        If you cancel mid-period, access continues until the paid period ends; fees already charged for a started period follow the rules above.
       </p>
 
       <h2>7. How refunds are paid</h2>
