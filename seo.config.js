@@ -263,7 +263,7 @@ module.exports = {
     },
     '/contact/': {
       title: 'Contact Eazy Peeze Apps',
-      description: 'Email support@easypeeze.com for Pdf Buddy and Kharch Log support.',
+      description: 'Email support@easypeeze.com for support, or grievance@easypeeze.com for grievances.',
       priority: 0.5,
       changefreq: 'yearly',
     },

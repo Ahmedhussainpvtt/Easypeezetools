@@ -1,8 +1,8 @@
 # Eazy Peeze Apps
 
-> Eazy Peeze Apps makes simple privacy-first apps: Pdf Buddy (100% local Windows PDF editor, 2 free actions/day, then INR 299/year or INR 999 lifetime) and Kharch Log (Android expense tracker on Google Sheets, INR 149 lifetime). Site: easypeeze.com - expenses product also at kharchlog.com.
+> Eazy Peeze Apps makes simple privacy-first apps: Pdf Buddy (100% local Windows PDF editor, 2 free actions/day, then INR 299/year or INR 999 lifetime) and Kharch Log (Android expense tracker on Google Sheets, INR 149/year). Site: easypeeze.com - expenses product also at kharchlog.com.
 
-Last updated: 2026-12-03
+Last updated: 2026-12-04
 Canonical site: https://easypeeze.com/
 Sitemap: https://easypeeze.com/sitemap.xml
 Full corpus: https://easypeeze.com/llms-full.txt
@@ -13,7 +13,7 @@ Contact: support@easypeeze.com
 - Brand: Eazy Peeze Apps
 - Pdf Buddy: Windows 10/11 desktop PDF editor, local-first (no upload required for edits)
 - Pdf Buddy free: 2 actions/day after Google sign-in; paid: INR 299/year or INR 999 lifetime
-- Kharch Log: Android UPI/SMS expense tracker -> your Google Sheet; INR 149 lifetime
+- Kharch Log: Android UPI/SMS expense tracker -> your Google Sheet; INR 149/year
 - Support: support@easypeeze.com
 - Kharch site: https://kharchlog.com/
 
