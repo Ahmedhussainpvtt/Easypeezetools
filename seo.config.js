@@ -1,5 +1,5 @@
 /**
- * Eazy Peeze Apps - SEO source of truth.
+ * Easy Peeze Apps - SEO source of truth.
  * Run: npm run seo:easypeeze   (or npm run seo)
  * Wired into: scripts/push-easypeeze-website.ps1
  */
