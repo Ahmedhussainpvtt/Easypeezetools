@@ -5,19 +5,19 @@
  */
 module.exports = {
   site: {
-    name: 'Eazy Peeze Apps',
+    name: 'Easy Peeze Apps',
     origin: 'https://easypeeze.com',
     locale: 'en_IN',
     language: 'en-IN',
     themeColor: '#0085FF',
-    defaultTitle: 'Eazy Peeze Apps - Pdf Buddy & Kharch Log',
-    titleTemplate: '%s | Eazy Peeze Apps',
+    defaultTitle: 'Easy Peeze Apps - Pdf Buddy & Kharch Log',
+    titleTemplate: '%s | Easy Peeze Apps',
     defaultDescription:
-      'Eazy Peeze Apps: your data stays yours. Pdf Buddy - local Windows PDF editor. Kharch Log - expenses in your Google Sheet.',
+      'Easy Peeze Apps: your data stays yours. Pdf Buddy - local Windows PDF editor. Kharch Log - expenses in your Google Sheet.',
     defaultOgImage: 'https://easypeeze.com/og-image.jpg',
     favicon: 'https://easypeeze.com/favicon.png',
     twitterCard: 'summary_large_image',
-    author: 'Eazy Peeze Apps',
+    author: 'Easy Peeze Apps',
     gtagId: 'G-VNHDP7MYHF',
     amplitudeApiKey: '67d580c08d457990405291aae28f5a41',
   },
@@ -25,11 +25,11 @@ module.exports = {
   organization: {
     '@type': 'Organization',
     '@id': 'https://easypeeze.com/#organization',
-    name: 'Eazy Peeze Apps',
+    name: 'Easy Peeze Apps',
     url: 'https://easypeeze.com/',
     logo: 'https://easypeeze.com/logo.png',
     description:
-      'Eazy Peeze Apps makes simple, privacy-first apps for India: Pdf Buddy, a local Windows PDF editor, and Kharch Log, an Android expense tracker that writes to your own Google Sheet.',
+      'Easy Peeze Apps makes simple, privacy-first apps for India: Pdf Buddy, a local Windows PDF editor, and Kharch Log, an Android expense tracker that writes to your own Google Sheet.',
     email: 'support@easypeeze.com',
     contactPoint: {
       '@type': 'ContactPoint',
@@ -167,7 +167,7 @@ module.exports = {
    */
   pages: {
     '/': {
-      title: 'Eazy Peeze Apps - Pdf Buddy & Kharch Log',
+      title: 'Easy Peeze Apps - Pdf Buddy & Kharch Log',
       description:
         'Pdf Buddy: a 100% local Windows PDF editor from ₹299/year. Kharch Log: ₹149/year. Your data stays yours.',
       changefreq: 'weekly',
@@ -208,7 +208,7 @@ module.exports = {
     },
     '/products/': {
       title: 'Products - Pdf Buddy, Kharch Log & Easy Peeze Voice',
-      description: 'Pdf Buddy for Windows, Kharch Log for Android, and Easy Peeze Voice - simple tools from Eazy Peeze Apps.',
+      description: 'Pdf Buddy for Windows, Kharch Log for Android, and Easy Peeze Voice - simple tools from Easy Peeze Apps.',
       priority: 0.7,
       changefreq: 'weekly',
     },
@@ -219,7 +219,7 @@ module.exports = {
       changefreq: 'weekly',
     },
     '/pricing/': {
-      title: 'Pricing - Pdf Buddy & Kharch Log | Eazy Peeze Apps',
+      title: 'Pricing - Pdf Buddy & Kharch Log | Easy Peeze Apps',
       description: 'Pdf Buddy from ₹299/year. Kharch Log ₹149/year. Prices in INR for India.',
       priority: 0.8,
       changefreq: 'weekly',
@@ -251,61 +251,61 @@ module.exports = {
       changefreq: 'weekly',
     },
     '/faq/': {
-      title: 'FAQ - Eazy Peeze Apps',
+      title: 'FAQ - Easy Peeze Apps',
       description: 'Answers about Pdf Buddy, Kharch Log, pricing, privacy, and refunds.',
       priority: 0.7,
       schemaType: 'FAQPage',
     },
     '/about/': {
-      title: 'About Eazy Peeze Apps',
+      title: 'About Easy Peeze Apps',
       description: 'Who we are - local-first Pdf Buddy and Kharch Log expense tracking for India.',
       priority: 0.6,
     },
     '/contact/': {
-      title: 'Contact Eazy Peeze Apps',
+      title: 'Contact Easy Peeze Apps',
       description: 'Email support@easypeeze.com for support, or grievance@easypeeze.com for grievances.',
       priority: 0.5,
       changefreq: 'yearly',
     },
     '/privacy/': {
       title: 'Privacy Policy - pick your app',
-      description: 'Separate privacy policy pages for each Eazy Peeze Apps product.',
+      description: 'Separate privacy policy pages for each Easy Peeze Apps product.',
       priority: 0.3,
       changefreq: 'yearly',
     },
     '/privacy/kharch-log/': {
       title: 'Kharch Log Privacy Policy',
-      description: 'How Eazy Peeze Apps handles data for Kharch Log on Android.',
+      description: 'How Easy Peeze Apps handles data for Kharch Log on Android.',
       priority: 0.3,
       changefreq: 'yearly',
     },
     '/privacy/pdf-buddy/': {
       title: 'Pdf Buddy Privacy Policy',
-      description: 'How Eazy Peeze Apps handles data for Pdf Buddy on Windows.',
+      description: 'How Easy Peeze Apps handles data for Pdf Buddy on Windows.',
       priority: 0.3,
       changefreq: 'yearly',
     },
     '/privacy/business-voice/': {
       title: 'Easy Peeze Voice Privacy Policy',
-      description: 'How Eazy Peeze Apps handles data for Easy Peeze: Twilio Calls & SMS.',
+      description: 'How Easy Peeze Apps handles data for Easy Peeze: Twilio Calls & SMS.',
       priority: 0.3,
       changefreq: 'yearly',
     },
     '/privacy/book-karo/': {
       title: 'Book Karo Privacy Policy',
-      description: 'Privacy policy for Book Karo from Eazy Peeze Apps.',
+      description: 'Privacy policy for Book Karo from Easy Peeze Apps.',
       priority: 0.2,
       changefreq: 'yearly',
     },
     '/privacy/kidly/': {
       title: 'Kidly Privacy Policy',
-      description: 'Privacy policy for Kidly from Eazy Peeze Apps.',
+      description: 'Privacy policy for Kidly from Easy Peeze Apps.',
       priority: 0.2,
       changefreq: 'yearly',
     },
     '/privacy/games/': {
       title: 'Games Privacy Policy',
-      description: 'Privacy policy for all games from Eazy Peeze Apps.',
+      description: 'Privacy policy for all games from Easy Peeze Apps.',
       priority: 0.3,
       changefreq: 'yearly',
     },
@@ -318,7 +318,7 @@ module.exports = {
     },
     '/404.html': {
       title: 'Page not found',
-      description: 'That page is missing on Eazy Peeze Apps.',
+      description: 'That page is missing on Easy Peeze Apps.',
       noindex: true,
       sitemap: false,
       canonicalPath: '/',
@@ -326,43 +326,43 @@ module.exports = {
 
     '/terms/': {
       title: 'Terms of Service - pick your app',
-      description: 'Separate terms of service pages for each Eazy Peeze Apps product.',
+      description: 'Separate terms of service pages for each Easy Peeze Apps product.',
       priority: 0.3,
       changefreq: 'yearly',
     },
     '/terms/kharch-log/': {
       title: 'Kharch Log Terms of Service',
-      description: 'Terms of Service for Kharch Log from Eazy Peeze Apps.',
+      description: 'Terms of Service for Kharch Log from Easy Peeze Apps.',
       priority: 0.3,
       changefreq: 'yearly',
     },
     '/terms/pdf-buddy/': {
       title: 'Pdf Buddy Terms of Service',
-      description: 'Terms of Service for Pdf Buddy from Eazy Peeze Apps.',
+      description: 'Terms of Service for Pdf Buddy from Easy Peeze Apps.',
       priority: 0.3,
       changefreq: 'yearly',
     },
     '/terms/business-voice/': {
       title: 'Easy Peeze Voice Terms of Service',
-      description: 'Terms of Service for Easy Peeze: Twilio Calls & SMS from Eazy Peeze Apps.',
+      description: 'Terms of Service for Easy Peeze: Twilio Calls & SMS from Easy Peeze Apps.',
       priority: 0.3,
       changefreq: 'yearly',
     },
     '/terms/book-karo/': {
       title: 'Book Karo Terms of Service',
-      description: 'Terms of Service for Book Karo from Eazy Peeze Apps.',
+      description: 'Terms of Service for Book Karo from Easy Peeze Apps.',
       priority: 0.2,
       changefreq: 'yearly',
     },
     '/terms/kidly/': {
       title: 'Kidly Terms of Service',
-      description: 'Terms of Service for Kidly from Eazy Peeze Apps.',
+      description: 'Terms of Service for Kidly from Easy Peeze Apps.',
       priority: 0.2,
       changefreq: 'yearly',
     },
     '/terms/games/': {
       title: 'Games Terms of Service',
-      description: 'Terms of Service for all games from Eazy Peeze Apps.',
+      description: 'Terms of Service for all games from Easy Peeze Apps.',
       priority: 0.3,
       changefreq: 'yearly',
     },
@@ -381,14 +381,14 @@ module.exports = {
       changefreq: 'yearly',
     },
     '/pay/': {
-      title: 'Pay - Pdf Buddy | Eazy Peeze Apps',
+      title: 'Pay - Pdf Buddy | Easy Peeze Apps',
       description: 'Unlock Pdf Buddy yearly or lifetime. Free tier: 2 edits/day after Google sign-in.',
       noindex: true,
       sitemap: false,
     },
     '/pay/client/': {
-      title: 'Payment | Eazy Peeze Apps',
-      description: 'Secure payment to Eazy Peeze Apps.',
+      title: 'Payment | Easy Peeze Apps',
+      description: 'Secure payment to Easy Peeze Apps.',
       noindex: true,
       sitemap: false,
     },

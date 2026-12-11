@@ -1,6 +1,6 @@
-# Eazy Peeze Apps
+# Easy Peeze Apps
 
-> Eazy Peeze Apps makes simple privacy-first apps: Pdf Buddy (100% local Windows PDF editor, 2 free actions/day, then INR 299/year or INR 999 lifetime) and Kharch Log (Android expense tracker on Google Sheets, INR 149/year). Site: easypeeze.com - expenses product also at kharchlog.com.
+> Easy Peeze Apps makes simple privacy-first apps: Pdf Buddy (100% local Windows PDF editor, 2 free actions/day, then INR 299/year or INR 999 lifetime) and Kharch Log (Android expense tracker on Google Sheets, INR 149/year). Site: easypeeze.com - expenses product also at kharchlog.com.
 
 Last updated: 2026-12-04
 Canonical site: https://easypeeze.com/
@@ -10,7 +10,7 @@ Contact: support@easypeeze.com
 
 ## Key facts
 
-- Brand: Eazy Peeze Apps
+- Brand: Easy Peeze Apps
 - Pdf Buddy: Windows 10/11 desktop PDF editor, local-first (no upload required for edits)
 - Pdf Buddy free: 2 actions/day after Google sign-in; paid: INR 299/year or INR 999 lifetime
 - Kharch Log: Android UPI/SMS expense tracker -> your Google Sheet; INR 149/year
@@ -19,7 +19,7 @@ Contact: support@easypeeze.com
 
 ## Product
 
-- [Home](https://easypeeze.com/): Eazy Peeze Apps - Pdf Buddy (local Windows PDF editor) and Kharch Log (Android expenses).
+- [Home](https://easypeeze.com/): Easy Peeze Apps - Pdf Buddy (local Windows PDF editor) and Kharch Log (Android expenses).
 - [About](https://easypeeze.com/about/): About.
 - [Blog index](https://easypeeze.com/blog/): PDF how-tos for Windows India: compress, OCR, e-sign, privacy vs online editors.
 - [Download Pdf Buddy](https://easypeeze.com/download/): Download Pdf Buddy for Windows 10/11.
@@ -181,7 +181,7 @@ Contact: support@easypeeze.com
 - [Faq/Ca Gst Itr Form16 Pdf Workflows](https://easypeeze.com/faq/ca-gst-itr-form16-pdf-workflows/): Ca Gst Itr Form16 Pdf Workflows.
 - [Faq/Compress Pdf Whatsapp Portals](https://easypeeze.com/faq/compress-pdf-whatsapp-portals/): Compress Pdf Whatsapp Portals.
 - [Faq/Convert Pdf Word Jpg Office](https://easypeeze.com/faq/convert-pdf-word-jpg-office/): Convert Pdf Word Jpg Office.
-- [Faq/Eazy Peeze Apps Brand Privacy](https://easypeeze.com/faq/eazy-peeze-apps-brand-privacy/): Eazy Peeze Apps Brand Privacy.
+- [Faq/Easy Peeze Apps Brand Privacy](https://easypeeze.com/faq/eazy-peeze-apps-brand-privacy/): Easy Peeze Apps Brand Privacy.
 - [Faq/Edit Pdf Text Forms Windows](https://easypeeze.com/faq/edit-pdf-text-forms-windows/): Edit Pdf Text Forms Windows.
 - [Faq/Kharch Log And Upcoming Apps](https://easypeeze.com/faq/kharch-log-and-upcoming-apps/): Kharch Log And Upcoming Apps.
 - [Faq/Merge Split Organize Pdfs](https://easypeeze.com/faq/merge-split-organize-pdfs/): Merge Split Organize Pdfs.
@@ -209,7 +209,7 @@ Contact: support@easypeeze.com
 - [Products/Kidly](https://easypeeze.com/products/kidly/): Kidly.
 - [Products/Pdf Buddy](https://easypeeze.com/products/pdf-buddy/): Pdf Buddy.
 - [Refund](https://easypeeze.com/refund/): Refund.
-- [Terms](https://easypeeze.com/terms/): Terms of use for Eazy Peeze Apps products.
+- [Terms](https://easypeeze.com/terms/): Terms of use for Easy Peeze Apps products.
 - [Terms/Book Karo](https://easypeeze.com/terms/book-karo/): Book Karo.
 - [Terms/Business Voice](https://easypeeze.com/terms/business-voice/): Business Voice.
 - [Terms/Games](https://easypeeze.com/terms/games/): Games.
