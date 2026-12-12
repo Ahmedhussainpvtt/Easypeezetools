@@ -187,7 +187,7 @@ module.exports = {
       dateModified: '2026-11-17',
     },
     '/products/kharch-log/': {
-      title: 'Kharch Log - Best Free Expense Tracker for Android India | UPI SMS + Google Sheets',
+      title: 'Kharch Log - UPI SMS Expense Tracker in Your Google Sheet | Easy Peeze Apps',
       description:
         'Android expense tracker that logs UPI and bank SMS in seconds into your own Google Sheet. No bank login, no ads. ₹149/year.',
       priority: 0.9,
