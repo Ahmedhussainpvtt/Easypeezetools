@@ -1,11 +1,11 @@
 {
-    "versionCode":  60,
-    "versionName":  "1.0.59",
-    "notes":  "Contact Edit is a clear pencil on the contact screen (and tap the name). Star VIP, Profile QR, saved SMS replies, in-call Record.",
-    "sha256":  "89cf8799db3784209f40d3eb700f6b7a79af207cd562ec4cf027578c9080e652",
-    "size":  39046709,
+    "versionCode":  64,
+    "versionName":  "1.0.63",
+    "notes":  "Answer, decline and message buttons on the incoming call screen now always sit above your phone\u0027s navigation buttons.",
+    "sha256":  "44dcdad5abf389fe7aab8a04130ad85194e2014bf307536297b70389d10b818b",
+    "size":  38914589,
     "apk":  "EPBusinessVoice.apk",
     "minVersionCode":  0,
     "force":  false,
-    "published":  "2026-11-18T21:08:31Z"
+    "published":  "2026-12-18T18:08:31Z"
 }
