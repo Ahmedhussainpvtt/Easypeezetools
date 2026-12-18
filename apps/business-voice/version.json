@@ -1,11 +1,11 @@
 {
-    "versionCode":  66,
-    "versionName":  "1.0.65",
-    "notes":  "Fixes the app freezing when you hold to delete. Deleting needs a 10 second hold, with a fill and countdown. Notes auto-delete after 30 days. The incoming call screen fits every phone.",
-    "sha256":  "22306aab54d8d84b235fb0479ee03dac5fd23351f0103b9e60f4720748f23264",
-    "size":  38930973,
+    "versionCode":  67,
+    "versionName":  "1.0.66",
+    "notes":  "New slide style delete: hold for 5 seconds and watch it fill. New floating bottom bar with a sliding highlight.",
+    "sha256":  "c9530b84b5d81693a5c1f3625f1fdac8fd3d40b4324e919c945fa1568a0845cb",
+    "size":  38932513,
     "apk":  "EPBusinessVoice.apk",
     "minVersionCode":  0,
     "force":  false,
-    "published":  "2026-12-18T20:30:25Z"
+    "published":  "2026-12-18T23:47:47Z"
 }
