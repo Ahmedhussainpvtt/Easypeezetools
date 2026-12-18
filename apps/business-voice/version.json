@@ -1,11 +1,11 @@
 {
-    "versionCode":  64,
-    "versionName":  "1.0.63",
-    "notes":  "Answer, decline and message buttons on the incoming call screen now always sit above your phone\u0027s navigation buttons.",
-    "sha256":  "44dcdad5abf389fe7aab8a04130ad85194e2014bf307536297b70389d10b818b",
-    "size":  38914589,
+    "versionCode":  65,
+    "versionName":  "1.0.64",
+    "notes":  "Deleting now needs a 10 second hold to confirm. Notes auto-delete after 30 days and show a countdown. The incoming call screen fits every phone, with buttons above the navigation bar.",
+    "sha256":  "2b4ea11dc4c5680b53d376094a6df91eccb77043636375a875ec6fba92664489",
+    "size":  38930973,
     "apk":  "EPBusinessVoice.apk",
     "minVersionCode":  0,
     "force":  false,
-    "published":  "2026-12-18T18:08:31Z"
+    "published":  "2026-12-18T19:40:35Z"
 }
