@@ -765,8 +765,8 @@
   },
   {
     "slug": "cancelled-cheque-scan-to-pdf-kyc",
-    "title": "Cancelled cheque scan turned into a clean one-page PDF",
-    "description": "Turn your own cancelled cheque into a one-page PDF for a KYC form you are allowed to submit, with the account line readable.",
+    "title": "Cancelled Cheque Image to One-Page PDF for KYC",
+    "description": "Turn your own cancelled cheque photo or scan into a clean one-page PDF for a KYC form, with the account number line readable. Step-by-step guide.",
     "date": "2026-09-23",
     "url": "/blog/cancelled-cheque-scan-to-pdf-kyc/",
     "image": "/images/blog/cancelled-cheque-scan-to-pdf-kyc.jpg",
