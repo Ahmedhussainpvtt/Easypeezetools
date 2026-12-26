@@ -178,9 +178,9 @@ module.exports = {
       faqFromDetails: true,
     },
     '/products/pdf-buddy/': {
-      title: 'Pdf Buddy: Offline PDF Editor for Windows | Easy Peeze Apps',
+      title: 'Pdf Buddy: Offline Windows PDF Editor | Easy Peeze Apps',
       description:
-        'Edit, sign, merge, split and compress PDFs offline on Windows. Your files stay on your PC. Get 2 free edits every day, then upgrade if you like.',
+        'Edit, sign, merge, split, and compress PDFs offline on Windows. 100% ad-free with local file privacy and 2 free daily edits. Download Pdf Buddy today.',
       priority: 0.9,
       changefreq: 'weekly',
       faqFromDetails: true,
